@@ -1,0 +1,75 @@
+.publicationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.pubCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.content {
+  flex: 1;
+}
+
+.badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.authors {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.venue {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-blue);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.iconBlue {
+  color: var(--accent-blue);
+}
+
+.btnRead {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .pubCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .action {
+    width: 100%;
+  }
+  
+  .btnRead {
+    width: 100%;
+  }
+}
