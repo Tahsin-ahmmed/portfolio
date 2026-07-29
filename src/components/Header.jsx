@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react';
 import styles from './Header.module.css';
 import { Menu, X } from 'lucide-react';
 
-const Header = () => {
+const Header = ({ onOpenAdmin }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   const [activeSection, setActiveSection] = useState('home');
+  const [logoClicks, setLogoClicks] = useState(0);
 
   const navLinks = [
     { name: 'Home', href: '#home' },
@@ -43,17 +43,47 @@ const Header = () => {
     };
     
     window.addEventListener('scroll', handleScroll);
-    // Trigger once on load
     handleScroll();
     
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Secret keyboard shortcut: Ctrl + Shift + A or Alt + A
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') || (e.altKey && e.key.toLowerCase() === 'a')) {
+        e.preventDefault();
+        if (onOpenAdmin) {
+          onOpenAdmin();
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onOpenAdmin]);
+
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    const nextClicks = logoClicks + 1;
+    if (nextClicks >= 3) {
+      setLogoClicks(0);
+      if (onOpenAdmin) {
+        onOpenAdmin();
+      }
+    } else {
+      setLogoClicks(nextClicks);
+      setTimeout(() => {
+        setLogoClicks(0);
+      }, 800);
+    }
+    window.location.hash = '#home';
+  };
+
   return (
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={`container ${styles.headerContainer}`}>
         <div className={styles.logo}>
-          <a href="#home">
+          <a href="#home" onClick={handleLogoClick} title="Tahsin Ahmmed">
             <img src="/assets/logo.png" alt="Tahsin Ahmed Logo" className={styles.logoImg} />
           </a>
         </div>

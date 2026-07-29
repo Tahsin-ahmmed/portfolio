@@ -1,24 +1,11 @@
-import { Medal, Award, Star } from 'lucide-react';
+import React from 'react';
 import styles from './Certifications.module.css';
+import { usePortfolio } from '../context/PortfolioContext';
+import IconRenderer from '../components/IconRenderer';
 
 const Certifications = () => {
-  const certifications = [
-    {
-      title: "VC's Certificate",
-      description: "Awarded for earning a GPA of 3.90~4.00 in Spring '23 & Spring '25 trimesters.",
-      icon: <Medal size={40} className={styles.iconBlue} />
-    },
-    {
-      title: "Dean's Certificate",
-      description: "Awarded for earning a GPA of 3.80~3.89 across five different academic trimesters.",
-      icon: <Award size={40} className={styles.iconBlue} />
-    },
-    {
-      title: "Best Volunteer Award",
-      description: "Recognized as the Best Computer Society Student Volunteer in Bangladesh (2024).",
-      icon: <Star size={40} className={styles.iconBlue} />
-    }
-  ];
+  const { portfolioData } = usePortfolio();
+  const certifications = portfolioData.certs || [];
 
   return (
     <section id="certs" className={styles.certsSection}>
@@ -30,9 +17,9 @@ const Certifications = () => {
 
         <div className={styles.certsGrid}>
           {certifications.map((cert, index) => (
-            <div key={index} className={`card ${styles.certCard}`}>
+            <div key={cert.id || index} className={`card ${styles.certCard}`}>
               <div className={styles.iconContainer}>
-                {cert.icon}
+                <IconRenderer iconName={cert.iconName || 'Medal'} size={40} className={styles.iconBlue} />
               </div>
               <h3 className={styles.title}>{cert.title}</h3>
               <p className={styles.description}>{cert.description}</p>

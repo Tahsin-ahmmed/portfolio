@@ -1,28 +1,11 @@
-import { GraduationCap, Users, Star, Trophy } from 'lucide-react';
+import React from 'react';
 import styles from './Education.module.css';
+import { usePortfolio } from '../context/PortfolioContext';
+import IconRenderer from '../components/IconRenderer';
 
 const Education = () => {
-  const educationData = [
-    {
-      degree: 'B.Sc. in Computer Science and Engineering',
-      institute: 'Green University of Bangladesh',
-      date: '2021 - 2025',
-      icon: <GraduationCap size={24} className={styles.iconBlue} />,
-      highlights: [
-        { text: 'CGPA: 3.84 / 4.00', icon: <Star size={14} />, isGreen: true },
-        { text: 'Consistent High Performance', icon: <Trophy size={14} className={styles.iconBlue} />, isGreen: false }
-      ]
-    },
-    {
-      degree: 'Higher Secondary Certificate (HSC)',
-      institute: 'Moulovi Abdul Hye Memorial School & College',
-      date: '2019',
-      icon: <Users size={24} className={styles.iconBlue} />,
-      highlights: [
-        { text: 'GPA: 4.87 / 5.00', icon: <Star size={14} />, isGreen: true }
-      ]
-    }
-  ];
+  const { portfolioData } = usePortfolio();
+  const educationData = portfolioData.education || [];
 
   return (
     <section id="education" className={styles.educationSection}>
@@ -32,19 +15,22 @@ const Education = () => {
 
         <div className={styles.eduGrid}>
           {educationData.map((edu, index) => (
-            <div key={index} className={`card ${styles.eduCard}`}>
+            <div key={edu.id || index} className={`card ${styles.eduCard}`}>
               <div className={styles.cardHeader}>
                 <span className={styles.dateBadge}>{edu.date}</span>
-                <div className={styles.iconContainer}>{edu.icon}</div>
+                <div className={styles.iconContainer}>
+                  <IconRenderer iconName={edu.iconName || 'GraduationCap'} size={24} className={styles.iconBlue} />
+                </div>
               </div>
               
               <h3 className={styles.degree}>{edu.degree}</h3>
               <p className={styles.institute}>{edu.institute}</p>
               
               <div className={styles.highlights}>
-                {edu.highlights.map((highlight, idx) => (
+                {(edu.highlights || []).map((highlight, idx) => (
                   <span key={idx} className={`${styles.highlightBadge} ${highlight.isGreen ? styles.greenText : ''}`}>
-                    {highlight.icon} {highlight.text}
+                    <IconRenderer iconName={highlight.iconName || 'Star'} size={14} className={highlight.isGreen ? '' : styles.iconBlue} />{' '}
+                    {highlight.text}
                   </span>
                 ))}
               </div>

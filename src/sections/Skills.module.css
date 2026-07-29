@@ -20,7 +20,9 @@
 }
 
 .iconBlue {
-  color: var(--accent-blue);
+  color: #38bdf8;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6));
+  transition: all 0.3s ease;
 }
 
 .tagsContainer {

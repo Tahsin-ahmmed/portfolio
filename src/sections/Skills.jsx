@@ -1,34 +1,11 @@
-import { Wrench, Bot, Code2 } from 'lucide-react';
+import React from 'react';
 import styles from './Skills.module.css';
+import { usePortfolio } from '../context/PortfolioContext';
+import IconRenderer from '../components/IconRenderer';
 
 const Skills = () => {
-  const categories = [
-    {
-      title: 'Testing Types',
-      icon: <Wrench size={20} className={styles.iconBlue} />,
-      skills: [
-        'Manual Testing', 'Automation Testing', 'API Testing',
-        'Performance Testing', 'Security Testing', 'Regression Testing',
-        'Smoke Testing', 'Sanity Testing', 'Exploratory Testing'
-      ]
-    },
-    {
-      title: 'Automation & Tools',
-      icon: <Bot size={20} className={styles.iconBlue} />,
-      skills: [
-        'Playwright', 'Selenium WebDriver', 'Postman',
-        'Apache JMeter', 'Jira', 'Newman'
-      ]
-    },
-    {
-      title: 'Tech Stack',
-      icon: <Code2 size={20} className={styles.iconBlue} />,
-      skills: [
-        'Python', 'Java', 'C/C++', 'MySQL',
-        'Git & GitHub', 'CI/CD (Basic)'
-      ]
-    }
-  ];
+  const { portfolioData } = usePortfolio();
+  const categories = portfolioData.skills || [];
 
   return (
     <section id="skills" className={styles.skillsSection}>
@@ -38,12 +15,13 @@ const Skills = () => {
         
         <div className={styles.skillsGrid}>
           {categories.map((category, index) => (
-            <div key={index} className="card">
+            <div key={category.id || index} className="card">
               <h3 className={styles.categoryTitle}>
-                {category.icon} {category.title}
+                <IconRenderer iconName={category.iconName} size={20} className={styles.iconBlue} />{' '}
+                {category.title}
               </h3>
               <div className={styles.tagsContainer}>
-                {category.skills.map((skill, idx) => (
+                {(category.skills || []).map((skill, idx) => (
                   <span key={idx} className="tag">
                     <span className="tag-dot"></span> {skill}
                   </span>

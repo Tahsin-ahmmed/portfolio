@@ -166,11 +166,20 @@
 
 .tag {
   font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--accent-blue);
-  color: var(--accent-blue);
-  border-radius: 4px;
-  background-color: rgba(59, 130, 246, 0.05);
+  padding: 0.28rem 0.8rem;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.12));
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+  transition: all 0.25s ease;
+}
+
+.tag:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+  border-color: #38bdf8;
+  color: #fff;
+  transform: translateY(-2px);
 }
 
 .links {
