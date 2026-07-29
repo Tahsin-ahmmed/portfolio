@@ -28,11 +28,11 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  scroll-padding-top: 70px;
 }
 
 section, [id] {
-  scroll-margin-top: 110px;
+  scroll-margin-top: 70px;
 }
 
 body {
